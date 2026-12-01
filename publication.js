@@ -4,7 +4,7 @@
 const publication = {
   title: "BFA-WAM: Bridging Future Motion and Robot Action Generation",
   year: 2026,
-  citationKey: "bfawam2026",
+  citationKey: "liu2026bfawam",
   authors: [
     { name: "Fengyuan Liu", affiliations: [1] },
     { name: "Fu Rong", affiliations: [1] },
@@ -17,6 +17,6 @@ const publication = {
     "School of Computer Science, Wuhan University",
     "Horizon Robotics"
   ],
-  arxivId: "",
+  arxivId: "2611.38496",
   codeUrl: ""
 };

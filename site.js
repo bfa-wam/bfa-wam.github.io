@@ -50,16 +50,14 @@ function renderPublication() {
     affiliationList.append(item);
   });
 
-  const fields = [];
+  const fields = [["title", title]];
   if (authors.length) fields.push(["author", authors.map(author => author.bibtexName || author.name).join(" and ")]);
-  fields.push(["title", title.replace("BFA-WAM", "{BFA-WAM}")], ["year", year]);
-  if (arxivId) {
-    fields.push(["eprint", arxivId], ["archivePrefix", "arXiv"], ["url", arxivUrl]);
-  } else {
-    fields.push(["note", "Manuscript"]);
-  }
-  const lines = fields.map(([label, value]) => "  " + label + " = {" + value + "}");
-  document.getElementById("bibtex").textContent = "@misc{" + citationKey + ",\n" + lines.join(",\n") + "\n}";
+  if (arxivId) fields.push(["journal", "arXiv preprint arXiv:" + arxivId]);
+  fields.push(["year", year]);
+  if (!arxivId) fields.push(["note", "Manuscript"]);
+  const lines = fields.map(([label, value]) => "  " + label + "={" + value + "}");
+  const entryType = arxivId ? "@article" : "@misc";
+  document.getElementById("bibtex").textContent = entryType + "{" + citationKey + ",\n" + lines.join(",\n") + "\n}";
   const missing = [];
   if (!authors.length) missing.push("author names");
   if (!arxivId) missing.push("the arXiv identifier");
